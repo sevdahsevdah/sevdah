@@ -1,0 +1,283 @@
+TEST-PASTE<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sevdah</title>
+<meta name="description" content="Skin, Love. Drop one from Sevdah: printed matter about love, sex and growing up, found around the world.">
+<meta property="og:title" content="Sevdah: Skin, Love">
+<meta property="og:description" content="Drop one. Printed matter about love, sex and growing up, found around the world. Coming this winter.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23fff%27/%3E%3Cline x1=%2716%27 y1=%273%27 x2=%2716%27 y2=%2729%27 stroke=%27%23ddd%27/%3E%3Cline x1=%2716%27 y1=%276%27 x2=%2716%27 y2=%2726%27 stroke=%27%23B3261E%27 stroke-width=%274%27 stroke-linecap=%27round%27 stroke-dasharray=%275 5%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  hushed, expensive, almost silent; Skin, Love goes further: raw and photographic
+   IDEA   a hand-sewn zine; the drop page is a photographer's contact sheet marked up in red grease pencil
+   PICTURE the red running stitch down the fold; on Skin, Love the contact sheet of the drop, frames still unprinted
+   COLOUR white paper, soft black ink, one grey, stitch red only for thread, marks and focus
+   TYPE   Inter Tight, very light and tight for display, small for everything else
+   LAYOUT home: name, definition, drop and signup on one quiet screen; Skin, Love: split title, text, sheet, signup */
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--soft:#8c8c8c;--line:#e7e7e7;--red:#B3261E;--spine:72px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Inter Tight","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--soft)}
+:focus-visible{outline:1px solid var(--red);outline-offset:4px}
+[hidden]{display:none!important}
+.spine{position:fixed;left:0;top:0;bottom:0;width:var(--spine);border-right:1px solid var(--line);pointer-events:none;z-index:2;background:var(--bg)}
+.spine svg{position:absolute;inset:0;width:100%;height:100%}
+.page{margin-left:var(--spine);padding-inline:clamp(24px,5vw,72px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:26px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+header nav{display:flex;flex-wrap:wrap;gap:6px 28px}
+header a{padding:8px 0}
+header a[aria-current=page]{color:var(--red)}
+.cap{font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:0}
+.muted{color:var(--soft)}
+/* home */
+.first{min-height:calc(100svh - 82px);display:grid;grid-template-rows:1fr auto;padding-bottom:clamp(28px,5vh,56px)}
+.name{align-self:center;padding-block:8vh}
+.def{margin:0;font-size:15px}
+.kicker{margin-bottom:18px}
+.lead{font-weight:300;font-size:clamp(30px,3.8vw,52px);line-height:1.06;letter-spacing:-.035em;margin:0 0 28px;max-width:19ch}
+.lead em{font-style:normal;color:var(--soft)}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;border-top:1px solid var(--line);padding-top:22px}
+.foot .muted{margin:4px 0 0}
+form{display:flex;align-items:stretch;justify-self:end;width:min(100%,420px)}
+input{flex:1;font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:10px 2px;background:transparent;color:var(--ink);min-height:44px}
+input::placeholder{color:var(--soft)}
+input:focus{outline:none;border-bottom-color:var(--red)}
+button{font:inherit;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);padding:0 18px;min-height:44px;margin-left:14px;cursor:pointer;transition:background .2s,color .2s}
+button:hover{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.5;cursor:default}
+.msg{justify-self:end;width:min(100%,420px);margin:-12px 0 0;font-size:13px;color:var(--soft);min-height:1.6em}
+.foot .msg{grid-column:2}
+.info{border-top:1px solid var(--line);padding-block:clamp(72px,14vh,150px) clamp(48px,8vh,96px)}
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 24px;margin-bottom:clamp(72px,12vh,140px)}
+.no{grid-column:1/4;margin:0;padding-top:.7em;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.big{margin:0;font-weight:300;font-size:clamp(24px,2.7vw,38px);line-height:1.14;letter-spacing:-.03em}
+.r1 .big{grid-column:4/11}
+.r2 .big{grid-column:6/13}
+.nm{margin-bottom:0;row-gap:0}
+.nm .no{grid-column:1/13;padding-top:0}
+.word{grid-column:1/13;margin:clamp(8px,2vh,20px) 0 clamp(40px,7vh,80px);font-weight:200;font-size:clamp(96px,21vw,320px);line-height:.78;letter-spacing:-.075em;margin-left:-.06em;white-space:nowrap}
+.etym{grid-column:4/10;list-style:none;margin:0;padding:0 0 0 44px;position:relative}
+.etym::before{content:"";position:absolute;left:9px;top:10px;bottom:22px;width:3px;background:repeating-linear-gradient(to bottom,var(--red) 0 18px,transparent 18px 30px)}
+.etym li{position:relative;display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);column-gap:20px;align-items:baseline;padding-bottom:34px}
+.etym li::before{content:"";position:absolute;left:-39px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid #b9b9b9}
+.lang{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.w{font-weight:300;letter-spacing:-.035em;line-height:1}
+.w1{font-size:24px;color:var(--soft)}
+.w2{font-size:34px;color:#555}
+.w3{font-size:clamp(44px,4.4vw,60px)}
+.g{grid-column:2;font-size:14px;color:var(--soft);margin-top:8px}
+.coda{grid-column:10/13;align-self:end;margin:0 0 34px;font-size:14px;color:#444}
+/* skin, love */
+.sl-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 56px;align-items:end;padding-block:clamp(48px,10vh,120px) clamp(40px,7vh,80px)}
+.sl-title{font-weight:200;font-size:clamp(64px,13vw,200px);line-height:.82;letter-spacing:-.07em;margin:14px 0 0}
+.sl-title span{display:block}
+.sl-title span+span{padding-left:22%}
+.sl-text p{margin:0 0 14px;max-width:38ch;color:#333}
+.sl-text .when{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:22px 0 0;font-size:13px}
+.sl-text .when dt{text-transform:uppercase;letter-spacing:.06em}
+.sl-text .when dd{margin:0;color:var(--soft)}
+.sheet{border-top:1px solid var(--line);padding-top:26px}
+.frames{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 10px}
+.frame{margin:0}
+.frame .img{position:relative;aspect-ratio:3/2;background:#d6d6d6;overflow:hidden}
+.frame svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.frame figcaption{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);padding-top:6px;border-top:1px solid var(--line);margin-top:6px}
+.sheet-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:13px;color:var(--soft);margin:22px 0 0}
+.sl-sign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-block:clamp(56px,10vh,110px);border-bottom:1px solid var(--line)}
+.sl-sign .msg{grid-column:2}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-block:28px 36px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+footer div{display:flex;flex-wrap:wrap;gap:8px 28px}
+.view-sl footer{border-top:0}
+@media(max-width:760px){:root{--spine:44px}header nav{gap:6px 20px}header .ig{display:none}.foot,.sl-top,.sl-sign{grid-template-columns:minmax(0,1fr)}form,.msg,.foot .msg,.sl-sign .msg{justify-self:start;grid-column:1}.no,.r1 .big,.r2 .big,.etym,.coda{grid-column:1/13}.etym li{grid-template-columns:minmax(0,1fr)}.g{grid-column:1}.lang{margin-bottom:6px}.coda{margin-top:8px}.frames{grid-template-columns:repeat(3,minmax(0,1fr))}.sl-title span+span{padding-left:14%}}
+@media(prefers-reduced-motion:no-preference){.st.anim{stroke-dasharray:1;stroke-dashoffset:1;animation:sew .32s cubic-bezier(.5,0,.2,1) forwards}.hole.anim{opacity:0;animation:pop .2s ease-out forwards}.mark{stroke-dasharray:1;stroke-dashoffset:1;animation:sew .7s 1s ease-out forwards}}
+@keyframes sew{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer><feBlend in2="SourceGraphic" mode="multiply"/></filter><filter id="soft"><feGaussianBlur stdDeviation="14"/></filter></defs></svg>
+<div class="spine" aria-hidden="true"><svg id="spine"></svg></div>
+
+<div class="page">
+  <header>
+    <a href="#top" aria-label="Sevdah home">Sevdah</a>
+    <nav aria-label="Main">
+      <a href="#skin-love" id="nav-sl">Skin, Love</a>
+      <a href="#info">Info</a>
+      <a href="https://www.instagram.com/sevdahsevdah/" class="ig">Instagram</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="first">
+      <div class="name">
+        <p class="cap muted kicker">Drop one</p>
+        <h1 class="lead">Skin, Love. <em>Printed matter about love, sex and growing up, found around the world.</em></h1>
+        <p class="def">sevdah <span class="muted">(n.)</span> the ache of loving something deeply.</p>
+      </div>
+      <div class="foot">
+        <div>
+          <p class="cap"><a href="#skin-love">Drop one: Skin, Love</a></p>
+          <p class="muted">Coming this winter, from Tokyo and elsewhere.</p>
+        </div>
+        <form class="signup" novalidate>
+          <input type="email" name="email_address" placeholder="Email" autocomplete="email" aria-label="Email" id="email-home">
+          <button type="submit">Notify me</button>
+        </form>
+        <p class="msg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="info" id="info" aria-label="Info">
+      <div class="row r1">
+        <p class="no">01 &nbsp;What</p>
+        <p class="big">Zines, photobooks and ephemera, found in Tokyo and around the world. One copy of each, released in drops.</p>
+      </div>
+      <div class="row r2">
+        <p class="no">02 &nbsp;How</p>
+        <p class="big">Every word translated. Every printing stated plainly, flaws included.</p>
+      </div>
+      <div class="row nm">
+        <p class="no">03 &nbsp;The name</p>
+        <p class="word" aria-hidden="true">sevdah</p>
+        <ol class="etym" aria-label="Where the word comes from">
+          <li><span class="lang">Arabic</span><span class="w w1">sawdā</span><span class="g">black; the black bile once blamed for melancholy</span></li>
+          <li><span class="lang">Ottoman Turkish</span><span class="w w2">sevda</span><span class="g">love, passion</span></li>
+          <li><span class="lang">Bosnian</span><span class="w w3">sevdah</span><span class="g">love and longing at once</span></li>
+        </ol>
+        <p class="coda">The feeling at the heart of sevdalinka, Bosnia's urban folk song. We borrow it with respect, for the ache of loving something you can hold.</p>
+      </div>
+    </section>
+  </main>
+
+  <main id="sl" hidden>
+    <section class="sl-top">
+      <div>
+        <p class="cap muted">Drop one</p>
+        <h1 class="sl-title"><span>Skin,</span><span>Love</span></h1>
+      </div>
+      <div class="sl-text">
+        <p>Around fifteen pieces about young love at its least polite: kissing in public, sex, heartbreak, showing off. Photobooks, zines, magazines and film ephemera from Tokyo and elsewhere.</p>
+        <p>One copy of each. Every word translated.</p>
+        <dl class="when">
+          <dt>Release</dt><dd>This winter. The list hears first.</dd>
+          <dt>Pieces</dt><dd>Around fifteen</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sheet" aria-label="Contact sheet for Skin, Love">
+      <div class="frames" id="frames"></div>
+      <p class="sheet-note"><span>Contact sheet, drop one. Frames stay blank until release day.</span><span>Marked in red: the first three pieces shown.</span></p>
+    </section>
+
+    <section class="sl-sign">
+      <div>
+        <p class="cap">Get Skin, Love first</p>
+        <p class="muted">One email when it opens. Nothing else.</p>
+      </div>
+      <form class="signup" novalidate>
+        <input type="email" name="email_address" placeholder="Email" autocomplete="email" aria-label="Email" id="email-sl">
+        <button type="submit">Notify me</button>
+      </form>
+      <p class="msg" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <span>hello@sevdah.art</span>
+      <a href="https://www.instagram.com/sevdahsevdah/">@sevdahsevdah</a>
+    </div>
+    <span>© 2026 Sevdah</span>
+  </footer>
+</div>
+
+<script>
+{
+  /* Email signup: paste your free Kit form ID here (the number in the form's embed code) */
+  const KIT_FORM_ID = '';
+
+  /* spine stitch */
+  const svg=document.getElementById('spine');
+  let first=true;
+  const draw=()=>{
+    const W=svg.clientWidth,H=svg.clientHeight;
+    const x=Math.round(W*.5),len=W<60?18:24,gap=W<60?14:18,m=34;
+    const n=Math.max(4,Math.floor((H-2*m+gap)/(len+gap)));
+    const y0=(H-(n*len+(n-1)*gap))/2;
+    const a=first?' anim':'';
+    let out='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+H+'" stroke="#dedede" stroke-width="1"/>';
+    for(let i=0;i<n;i++){
+      const y1=y0+i*(len+gap),y2=y1+len,d=(.25+i*.09).toFixed(2)+'s';
+      out+='<circle class="hole'+a+'" cx="'+x+'" cy="'+(y1-4).toFixed(1)+'" r="1.4" fill="#b9b9b9" style="animation-delay:'+d+'"/>';
+      out+='<circle class="hole'+a+'" cx="'+x+'" cy="'+(y2+4).toFixed(1)+'" r="1.4" fill="#b9b9b9" style="animation-delay:'+d+'"/>';
+      out+='<line class="st'+a+'" pathLength="1" x1="'+x+'" y1="'+y1.toFixed(1)+'" x2="'+x+'" y2="'+y2.toFixed(1)+'" stroke="var(--red)" stroke-width="3.4" stroke-linecap="round" style="animation-delay:'+d+'"/>';
+    }
+    svg.innerHTML=out;first=false;
+  };
+  const spineRo=new ResizeObserver(draw);spineRo.observe(svg);
+
+  /* contact sheet: soft, unprinted frames */
+  let s=1997;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const marks={2:'circle',7:'cross',11:'circle',15:'tick'};
+  const frame=i=>{
+    const dark=r()<.5,bg=dark?'#2b2b2b':'#cfcfcf',fg=dark?'#bdbdbd':'#5d5d5d';
+    let blobs='';
+    const k=2+Math.floor(r()*2);
+    for(let j=0;j<k;j++){
+      const cx=(60+r()*180).toFixed(0),cy=(50+r()*110).toFixed(0),rx=(40+r()*70).toFixed(0),ry=(30+r()*60).toFixed(0),rot=(r()*80-40).toFixed(0);
+      blobs+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" transform="rotate('+rot+' '+cx+' '+cy+')" fill="'+fg+'" opacity="'+(.45+r()*.4).toFixed(2)+'"/>';
+    }
+    let mark='';
+    const m=marks[i];
+    if(m==='circle')mark='<path class="mark" pathLength="1" d="M58 104 C56 46 132 22 196 38 C262 56 268 140 214 168 C160 194 72 182 60 120" fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>';
+    if(m==='cross')mark='<path class="mark" pathLength="1" d="M40 30 L262 176 M258 26 L46 172" fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>';
+    if(m==='tick')mark='<path class="mark" pathLength="1" d="M190 120 L214 150 L262 70" fill="none" stroke="var(--red)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+    const num=Math.floor(i/2)+1+(i%2?'A':'');
+    return '<figure class="frame"><div class="img"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g filter="url(#grain)"><rect width="300" height="200" fill="'+bg+'"/><g filter="url(#soft)">'+blobs+'</g></g>'+mark+'</svg></div><figcaption><span>'+num+'</span><span>'+(m==='cross'?'Out':m?'In':'')+'</span></figcaption></figure>';
+  };
+  document.getElementById('frames').innerHTML=Array.from({length:18},(_,i)=>frame(i)).join('');
+
+  /* views */
+  const home=document.getElementById('home'),sl=document.getElementById('sl'),navSl=document.getElementById('nav-sl');
+  const route=()=>{
+    const onSl=location.hash==='#skin-love';
+    home.hidden=onSl;sl.hidden=!onSl;
+    document.body.classList.toggle('view-sl',onSl);
+    navSl.toggleAttribute('aria-current',false);
+    if(onSl){navSl.setAttribute('aria-current','page');window.scrollTo(0,0);}
+    else if(location.hash==='#info'){document.getElementById('info').scrollIntoView();}
+    else window.scrollTo(0,0);
+  };
+  window.addEventListener('hashchange',route);route();
+
+  /* signup */
+  const ok=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  document.querySelectorAll('form.signup').forEach(f=>{
+    const msg=f.parentElement.querySelector('.msg'),btn=f.querySelector('button');
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const v=f.email_address.value.trim();
+      if(!ok(v)){msg.textContent='Check that email and try again.';return;}
+      if(!KIT_FORM_ID){msg.textContent='Signup opens soon. Follow @sevdahsevdah for the date.';return;}
+      btn.disabled=true;msg.textContent='Sending…';
+      try{
+        const body=new URLSearchParams({email_address:v});
+        await fetch('https://app.kit.com/forms/'+KIT_FORM_ID+'/subscriptions',{method:'POST',mode:'no-cors',body});
+        msg.textContent='Check your inbox to confirm. Then you are on the list.';
+        f.reset();
+      }catch(err){
+        msg.textContent='That did not go through. Try again, or DM @sevdahsevdah.';
+      }finally{btn.disabled=false;}
+    });
+  });
+}
+</script>
+</body>
+</html>
