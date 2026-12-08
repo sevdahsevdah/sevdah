@@ -22,11 +22,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  hushed, expensive, almost silent; Skin, Love goes further: raw and photographic
-   IDEA   a hand-sewn zine; the drop page is a photographer's contact sheet marked up in red grease pencil
-   PICTURE the red running stitch down the fold; on Skin, Love the contact sheet of the drop, frames still unprinted
+   IDEA   a hand-sewn zine with a cross-stitch sampler for its endpapers
+   PICTURE two of Will's photographs as shot, framed by strips of red cross-stitch motifs
    COLOUR white paper, soft black ink, one grey, stitch red only for thread, marks and focus
    TYPE   Inter Tight, very light and tight for display, small for everything else
-   LAYOUT home: name, definition, drop and signup on one quiet screen; Skin, Love: split title, text, sheet, signup */
+   LAYOUT home: stitch strip, photos beside the drop title and signup, stitch strip; then Info */
 :root{color-scheme:light;--bg:#fff;--ink:#141414;--soft:#8c8c8c;--line:#e7e7e7;--red:#B3261E;--spine:72px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Inter Tight","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -43,31 +43,36 @@ header a{padding:8px 0}
 header a[aria-current=page]{color:var(--red)}
 .cap{font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:0}
 .muted{color:var(--soft)}
+/* stitch strips */
+.strip{display:flex;justify-content:center;padding-block:14px;border-bottom:1px solid var(--line)}
+.strip.bottom{border-bottom:0;border-top:1px solid var(--line)}
+.strip svg{display:block;width:min(100%,440px);height:auto}
 /* home */
-.first{min-height:calc(100svh - 82px);display:grid;grid-template-rows:1fr auto;padding-bottom:clamp(28px,5vh,56px)}
-.name{align-self:center;padding-block:8vh}
-.def{margin:0;font-size:15px}
-.kicker{margin-bottom:18px}
-.lead{font-weight:300;font-size:clamp(30px,3.8vw,52px);line-height:1.06;letter-spacing:-.035em;margin:0 0 28px;max-width:19ch}
-.lead em{font-style:normal;color:var(--soft)}
-.foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;border-top:1px solid var(--line);padding-top:22px}
-.foot .muted{margin:4px 0 0}
-form{display:flex;align-items:stretch;justify-self:end;width:min(100%,420px)}
+.first{min-height:calc(100svh - 82px);display:flex;flex-direction:column;padding-bottom:clamp(20px,4vh,40px)}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px clamp(40px,6vw,96px);align-items:center;padding-block:clamp(24px,4.5vh,52px)}
+.prints{position:relative;padding-bottom:17%}
+.prints img{display:block;width:100%;height:auto}
+.prints .p1{width:100%;aspect-ratio:3/2;object-fit:cover}
+.prints .p2{position:absolute;left:-18px;bottom:0;width:34%;aspect-ratio:1;object-fit:cover;outline:6px solid var(--bg)}
+.drop{font-weight:200;font-size:clamp(24px,2.3vw,32px);line-height:1;letter-spacing:-.04em;margin:0}
+.title{font-weight:200;font-size:clamp(80px,10.5vw,168px);line-height:.84;letter-spacing:-.065em;margin:6px 0 0 -.04em}
+.line{font-weight:300;font-size:clamp(19px,1.7vw,24px);line-height:1.2;letter-spacing:-.02em;margin:26px 0 22px}
+.def{margin:16px 0 0;font-size:13px}
+form{display:flex;align-items:stretch;width:min(100%,440px)}
 input{flex:1;font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:10px 2px;background:transparent;color:var(--ink);min-height:44px}
 input::placeholder{color:var(--soft)}
 input:focus{outline:none;border-bottom-color:var(--red)}
 button{font:inherit;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);padding:0 18px;min-height:44px;margin-left:14px;cursor:pointer;transition:background .2s,color .2s}
 button:hover{background:var(--ink);color:var(--bg)}
 button:disabled{opacity:.5;cursor:default}
-.msg{justify-self:end;width:min(100%,420px);margin:-12px 0 0;font-size:13px;color:var(--soft);min-height:1.6em}
-.foot .msg{grid-column:2}
+.msg{width:min(100%,440px);margin:8px 0 0;font-size:13px;color:var(--soft);min-height:1.6em}
 .info{border-top:1px solid var(--line);padding-block:clamp(72px,14vh,150px) clamp(48px,8vh,96px)}
 .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 24px;margin-bottom:clamp(72px,12vh,140px)}
 .no{grid-column:1/4;margin:0;padding-top:.7em;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
 .big{margin:0;font-weight:300;font-size:clamp(24px,2.7vw,38px);line-height:1.14;letter-spacing:-.03em}
 .r1 .big{grid-column:4/11}
 .r2 .big{grid-column:6/13}
-.nm{margin-bottom:0;row-gap:0}
+.nm{row-gap:0}
 .nm .no{grid-column:1/13;padding-top:0}
 .word{grid-column:1/13;margin:clamp(8px,2vh,20px) 0 clamp(40px,7vh,80px);font-weight:200;font-size:clamp(96px,21vw,320px);line-height:.78;letter-spacing:-.075em;margin-left:-.06em;white-space:nowrap}
 .etym{grid-column:4/10;list-style:none;margin:0;padding:0 0 0 44px;position:relative}
@@ -81,6 +86,10 @@ button:disabled{opacity:.5;cursor:default}
 .w3{font-size:clamp(44px,4.4vw,60px)}
 .g{grid-column:2;font-size:14px;color:var(--soft);margin-top:8px}
 .coda{grid-column:10/13;align-self:end;margin:0 0 34px;font-size:14px;color:#444}
+.smp{margin-bottom:0;align-items:start}
+.sampler{grid-column:4/9;margin:0;border:1px solid #ece8de;background:#fbfaf6;padding:12px}
+.sampler svg{display:block;width:100%;height:auto}
+.smp .coda{align-self:end;margin-bottom:0}
 /* skin, love */
 .sl-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 56px;align-items:end;padding-block:clamp(48px,10vh,120px) clamp(40px,7vh,80px)}
 .sl-title{font-weight:200;font-size:clamp(64px,13vw,200px);line-height:.82;letter-spacing:-.07em;margin:14px 0 0}
@@ -98,11 +107,13 @@ button:disabled{opacity:.5;cursor:default}
 .frame figcaption{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);padding-top:6px;border-top:1px solid var(--line);margin-top:6px}
 .sheet-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:13px;color:var(--soft);margin:22px 0 0}
 .sl-sign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-block:clamp(56px,10vh,110px);border-bottom:1px solid var(--line)}
-.sl-sign .msg{grid-column:2}
+.sl-sign form{justify-self:end}
+.sl-sign .msg{grid-column:2;justify-self:end;margin-top:-12px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-block:28px 36px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 footer div{display:flex;flex-wrap:wrap;gap:8px 28px}
 .view-sl footer{border-top:0}
-@media(max-width:760px){:root{--spine:44px}header nav{gap:6px 20px}header .ig{display:none}.foot,.sl-top,.sl-sign{grid-template-columns:minmax(0,1fr)}form,.msg,.foot .msg,.sl-sign .msg{justify-self:start;grid-column:1}.no,.r1 .big,.r2 .big,.etym,.coda{grid-column:1/13}.etym li{grid-template-columns:minmax(0,1fr)}.g{grid-column:1}.lang{margin-bottom:6px}.coda{margin-top:8px}.frames{grid-template-columns:repeat(3,minmax(0,1fr))}.sl-title span+span{padding-left:14%}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}.prints{margin-left:18px}.title{font-size:clamp(76px,22vw,120px)}.sampler{grid-column:1/10}}
+@media(max-width:760px){:root{--spine:44px}header nav{gap:6px 20px}header .ig{display:none}.sl-top,.sl-sign{grid-template-columns:minmax(0,1fr)}.sl-sign form,.sl-sign .msg{justify-self:start;grid-column:1}.no,.r1 .big,.r2 .big,.etym,.coda,.sampler{grid-column:1/13}.etym li{grid-template-columns:minmax(0,1fr)}.g{grid-column:1}.lang{margin-bottom:6px}.coda{margin-top:8px}.frames{grid-template-columns:repeat(3,minmax(0,1fr))}.sl-title span+span{padding-left:14%}}
 @media(prefers-reduced-motion:no-preference){.st.anim{stroke-dasharray:1;stroke-dashoffset:1;animation:sew .32s cubic-bezier(.5,0,.2,1) forwards}.hole.anim{opacity:0;animation:pop .2s ease-out forwards}.mark{stroke-dasharray:1;stroke-dashoffset:1;animation:sew .7s 1s ease-out forwards}}
 @keyframes sew{to{stroke-dashoffset:0}}
 @keyframes pop{to{opacity:1}}
@@ -124,22 +135,25 @@ footer div{display:flex;flex-wrap:wrap;gap:8px 28px}
 
   <main id="home">
     <section class="first">
-      <div class="name">
-        <p class="cap muted kicker">Drop one</p>
-        <h1 class="lead">Skin, Love. <em>Printed matter about love, intimacy and growing up, found around the world.</em></h1>
-        <p class="def">sevdah <span class="muted">(n.)</span> the ache of loving something deeply.</p>
-      </div>
-      <div class="foot">
-        <div>
-          <p class="cap"><a href="#skin-love">Drop one: Skin, Love</a></p>
-          <p class="muted">Coming this winter, from Tokyo and elsewhere.</p>
+      <div class="strip top" data-sampler="top" role="img" aria-label="Cross-stitch: a ballerina, a figure skate, two swans with crossed necks"></div>
+      <div class="hero">
+        <div class="prints">
+          <img class="p1" src="p05.jpg" width="960" height="636" alt="A friend mid-laugh, blurred by motion, shot on film">
+          <img class="p2" src="p03.jpg" width="480" height="496" alt="Pencil drawing of a faceless figure with arms flung wide">
         </div>
-        <form class="signup" novalidate>
-          <input type="email" name="email_address" placeholder="Email" autocomplete="email" aria-label="Email" id="email-home">
-          <button type="submit">Notify me</button>
-        </form>
-        <p class="msg" aria-live="polite"></p>
+        <div>
+          <p class="drop">Drop one</p>
+          <h1 class="title">Skin,<br>Love</h1>
+          <p class="line">Young love at its least polite.</p>
+          <form class="signup" novalidate>
+            <input type="email" name="email_address" placeholder="Email" autocomplete="email" aria-label="Email" id="email-home">
+            <button type="submit">Notify me</button>
+          </form>
+          <p class="msg" aria-live="polite"></p>
+          <p class="def muted">Printed matter about love, intimacy and growing up, found around the world. Coming this winter.</p>
+        </div>
       </div>
+      <div class="strip bottom" data-sampler="strip" role="img" aria-label="Cross-stitch: two figures holding hands, a house, a mended heart"></div>
     </section>
 
     <section class="info" id="info" aria-label="Info">
@@ -160,6 +174,11 @@ footer div{display:flex;flex-wrap:wrap;gap:8px 28px}
           <li><span class="lang">Bosnian</span><span class="w w3">sevdah</span><span class="g">love and longing at once</span></li>
         </ol>
         <p class="coda">The feeling at the heart of sevdalinka, Bosnia's urban folk song. We borrow it with respect, for the ache of loving something you can hold.</p>
+      </div>
+      <div class="row smp">
+        <p class="no">04 &nbsp;The sampler</p>
+        <figure class="sampler" data-sampler="full"></figure>
+        <p class="coda">sevdah <span class="muted">(n.)</span> the ache of loving something deeply.</p>
       </div>
     </section>
   </main>
@@ -209,7 +228,83 @@ footer div{display:flex;flex-wrap:wrap;gap:8px 28px}
 
 <script>
 {
-  /* Email signup: paste your free Kit form ID here (the number in the form's embed code) */
+  const RED='#B3261E', INK='#141414';
+
+
+  /* original cross-stitch motifs: X = one stitch */
+  const M={
+    pair:['...XX.....XX...','...XX.....XX...','...............','..XXXX...XXXX..','.X.XX.XXX.XX.X.','...XX.....XX...','...XX.....XX...','...X.X...X.X...','..X...X.X...X..'],
+    moth:['X...........X','XX....X....XX','XXX...X...XXX','XXXX.XXX.XXXX','XXXXXXXXXXXXX','.XXXX.X.XXXX.','..XX..X..XX..','.XX...X...XX.','XX....X....XX'],
+    heart:['.XX...XX......X','XXXX.XXXX....X.','XXXXXXXXX...X..','XXXXXXXXX..X...','.XXXXXXX..X....','..XXXXX..X.....','...XXX..X......','....X..X.......','......X........'],
+    cherry:['......XXX.','.....X..X.','....X...X.','...X....X.','.XXX...XXX','XXXXX.XXXXX','XXXXX.XXXXX','.XXX...XXX.'],
+    moon:['..XXX.......','.XX.........','XX.......X..','XX......XXX.','XX.......X..','.XX.........','..XXX.......'],
+    roof:['.....X.....','....XXX....','...XXXXX...','..XXXXXXX..','.XXXXXXXXX.','..X.....X..','..X.XX..X..','..X.XX..X..','..XXXXXXX..'],
+    star:['..X..','.XXX.','XXXXX','.XXX.','X...X'],
+    birdie:['..XXX..','.XXXXX.','.X.X.X.','XXXXXXX','.XXXXX.','..XXX..','..X.X..'],
+    mended:['.XXX...XXX.','XXXXX.XXXXX','XXXXXK.XXXX','XXXX.KXXXXX','XXXXXK.XXXX','.XXX.KXXXX.','..XXXK.XX..','...XX.XX...','....XXX....','.....X.....'],
+    ballet:['......XX.......','......XX.......','...X..XX..X....','....XXXXXX.....','......XX.......','......XX.......','.....XXXX......','....XXXXXX.....','.....XX.XXXXXX.','.....X.........','.....X.........','....XX.........'],
+    kiss:['...g.g.g.g...............y....','..ggggggggg..........yyyyyy...','.gggggggggggg......yyyyyyyyyy.','.ggggggggggggg....yyyyyyyyyyyy','gggggggggssss....ysyyyyyyyyyyy','ggggggsssssss....sssssssyyyyyy','gggggssssggsss...sskkssssyyyyy','ggggssswwesss....sssuwwsssyyyy','gggsssssssssss..ssssssssssyyyy','ggsssssssssssss.sssssssssssyyy','.gssssssssss......sssssssssyyy','..ssssssssssr....rssssssssssyy','..ssssssssssrr..rrssssssssssyy','..ssssssssssRRrrRRssssssssssyy','..ssssssssssrr..rrssssssssssyy','..ssssssssssr....rsssssssss.yY','...sssssssssss...ssssssssss.Yy','....ssssssss.......sssssss..yY','.....sssss..........sssss...Yy','..jjjjCsssCjjj..vvvsssssvvv.tt','.jjjjjCCCCCjjj..vvvvvvvvvvvvyy','jjjjjjjjjjjjjj..vvvvvvvvvvvv.y'],
+    kissL:['...g.g.g.g...............y....','..ggggggggg..........yyyyyy...','.gggggggggggg......yyyyyyyyyy.','.ggggggggggggg....yyyyyyyyyyyy','gggggggggssss....ysyyyyyyyyyyy','ggggggsssssss....sssssssyyyyyy','gggggssssggsss...sskkssssyyyyy','ggggssswwesss....sssuwwsssyyyy','gggsssssssssss..ssssssssssyyyy','ggsssssssssssss.sssssssssssyyy','.gssssssssss......sssssssssyyy','..ssssssssss..rr..ssssssssssyy','..ssssssssssrrrrrrssssssssssyy','..ssssssssssRR..RRssssssssssyy','..ssssssssssrrrrrrssssssssssyy','..ssssssssss.rrrr.sssssssss.yY','...sssssssssss...ssssssssss.Yy','....ssssssss.......sssssss..yY','.....sssss..........sssss...Yy','..jjjjCsssCjjj..vvvsssssvvv.tt','.jjjjjCCCCCjjj..vvvvvvvvvvvvyy','jjjjjjjjjjjjjj..vvvvvvvvvvvv.y'],
+    skate:['...X.XXX........','...XXXXX........','...XX.XX........','...XXX.X........','...XX.XX........','...XXX.XX.......','...XXXXXXX......','..XXXXXXXXXX....','..XXXXXXXXXXXX..','..XXX.....XX....','.XXXXXXXXXXXXXX.','............X.X.'],
+    kissI:['...I.I.I.I...............I....','..IIIIIIIII..........IIIIII...','.IIIIIIIIIIII......IIIIIIIIII.','.IIIIIIIIIIIII....IIIIIIIIIIII','IIIIIIIIIIIII....IIIIIIIIIIIII','IIIIIIIIIIIII....IIIIIIIIIIIII','IIIIIIIIIIIIII...II..IIIIIIIII','IIIIIII...III....III...IIIIIII','IIIIIIIIIIIIII..IIIIIIIIIIIIII','IIIIIIIIIIIIIII.IIIIIIIIIIIIII','.IIIIIIIIIII......IIIIIIIIIIII','..IIIIIIIIIIX....XIIIIIIIIIIII','..IIIIIIIIIIXX..XXIIIIIIIIIIII','..IIIIIIIIII..XX..IIIIIIIIIIII','..IIIIIIIIIIXX..XXIIIIIIIIIIII','..IIIIIIIIIIX....XIIIIIIIII.II','...IIIIIIIIIII...IIIIIIIIII.II','....IIIIIIII.......IIIIIII..II','.....IIIII..........IIIII...II'],
+    swanR:['..........WW....','.........WkWbbb.','.........WW.....','........WWW.....','.......WWW......','.......WW.......','........WWW.....','W.......WW......','WW.WW.W..WWW....','WWWWWWWWWWWWW...','.WWWWWWWWWWWWWW.','..WWWWWWWWWWWWW.','...WWWWWWWWWWW..'],
+    swanL:['....WW..........','.bbbWkW.........','.....WW.........','.....WWW........','......WWW.......','.......WW.......','.....WWW........','......WW.......W','....WWW..W.WW.WW','...WWWWWWWWWWWWW','.WWWWWWWWWWWWWW.','.WWWWWWWWWWWWW..','..WWWWWWWWWWW...'],
+    swansX:['........................','........XX....XX........','......XXXX....XXXX......','........XX....XX........','.........X....X.........','.........X....X.........','.........XX..XX.........','..........XXXX..........','X..X..X....XX....X..X..X','XX.XX.XX..XXXX..XX.XX.XX','XXXXXXXXXXX..XXXXXXXXXXX','.XXXXXXXXXX..XXXXXXXXXX.','..XXXXXXXX....XXXXXXXX..','....XXXXX......XXXXX....'],
+    squirrel:['..XXXX........','.XXXXXX.......','XXXXXXXX......','XXX..XXX..X...','XX...XXX.XXX..','.....XXXXXXXX.','....XXX.XXKXXX','...XXXX.XXXXX.','..XXXX.XXXXX..','.XXXXXXXXXXK..','.XXXXXXXXXKK..','..XXXXXXXXX...','....XX..XX....'],
+    rabbit:['........X.X.','........X.X.','........X.X.','.......XXXXX','.......XXKXX','...XXXXXXXXX','.XXXXXXXXXX.','XXXXXXXXXXX.','KXXXXXXXXX..','XXXXXXXXXX..','.XXXX.XXXXX.'],
+    wren:['X..............','XX........XX...','.XX......XXXX..','..XX....XXKXXKK','..XXXXXXXXXXX..','..XXXXXXXXXX...','...XXXXXXXX....','....XXXXXX.....','.....X..X......','....XX.XX......'],
+    cat:['X...X.......','XX.XX.......','XXXXX.......','XKXKX.......','XXXXX....X..','.XXX....X...','XXXXX...X...','XXXXXX..X...','XXXXXXX.X...','XXXXXXXXX...','XX.XX.......'],
+    hands:['XXXX.....XXXX','.XXXX...XXXX.','..XXXX.XXXX..','...XXXXXXX...','...X.X.X.X...','....XXXXX....'],
+    pigeon:['..XXX........','.XXXXX.......','XXX.XXX......','...XXXXX.....','...XXXXXXXX..','....XXXXXXXXX','.....XXXXXXX.','.......X.X...','......XX.XX..']
+  };
+  const F={S:['.XXXX','X....','X....','.XXX.','....X','....X','XXXX.'],K:['X...X','X..X.','X.X..','XX...','X.X..','X..X.','X...X'],I:['XXX','.X.','.X.','.X.','.X.','.X.','XXX'],N:['X...X','XX..X','X.X.X','X..XX','X...X','X...X','X...X'],L:['X....','X....','X....','X....','X....','X....','XXXXX'],O:['.XXX.','X...X','X...X','X...X','X...X','X...X','.XXX.'],V:['X...X','X...X','X...X','X...X','.X.X.','.X.X.','..X..'],E:['XXXXX','X....','X....','XXXX.','X....','X....','XXXXX'],D:['XXXX.','X...X','X...X','X...X','X...X','X...X','XXXX.'],A:['.XXX.','X...X','X...X','XXXXX','X...X','X...X','X...X'],H:['X...X','X...X','X...X','XXXXX','X...X','X...X','X...X'],',':['..','..','..','..','..','.X','X.'],' ':['..','..','..','..','..','..','..']};
+  const X=(x,y,s,c)=>{const p=s*.18,q=s-p;return '<path d="M'+(x+p)+' '+(y+p)+'L'+(x+q)+' '+(y+q)+'M'+(x+q)+' '+(y+p)+'L'+(x+p)+' '+(y+q)+'" stroke="'+c+'" stroke-width="'+(s*.22).toFixed(2)+'" stroke-linecap="round"/>';};
+  const PAL={g:'#C9A45C',y:'#F2E0A0',Y:'#D9BC6A',s:'#F2CBB2',e:'#3E8E4E',u:'#3B6FB6',w:'#FFFFFF',k:'#2A2220',r:'#C7322A',R:'#5A120E',t:'#4F86D1',j:'#22305A',C:'#F1EAD6',v:'#A9C4E8',W:'#E8DCC0',b:'#E08A2C',I:INK};
+  const draw=(rows,x0,y0,s,c)=>{let o='';rows.forEach((r,j)=>{[...r].forEach((ch,i)=>{if(ch==='X')o+=X(x0+i*s,y0+j*s,s,c);else if(ch==='K')o+=X(x0+i*s,y0+j*s,s,c===INK?RED:INK);else if(PAL[ch])o+=X(x0+i*s,y0+j*s,s,PAL[ch]);});});return o;};
+  const sc=(k,s)=>k==='kiss'?s*.7:k==='kissI'?s*.6:/^swan[RL]$/.test(k)?s*.95:s;
+  const width=rows=>Math.max(...rows.map(r=>r.length));
+  const word=(t,x0,y0,s,c)=>{let o='',x=x0;[...t].forEach(ch=>{const g=F[ch]||F[' '];o+=draw(g,x,y0,s,c);x+=(width(g)+1)*s;});return {o,w:x-x0-s};};
+  const F3={'A':['.X.','X.X','XXX','X.X','X.X'],'B':['XX.','X.X','XX.','X.X','XX.'],'C':['.XX','X..','X..','X..','.XX'],'D':['XX.','X.X','X.X','X.X','XX.'],'E':['XXX','X..','XX.','X..','XXX'],'F':['XXX','X..','XX.','X..','X..'],'G':['.XX','X..','X.X','X.X','.XX'],'H':['X.X','X.X','XXX','X.X','X.X'],'I':['XXX','.X.','.X.','.X.','XXX'],'L':['X..','X..','X..','X..','XXX'],'M':['X...X','XX.XX','X.X.X','X...X','X...X'],'N':['X..X','XX.X','X.XX','X..X','X..X'],'O':['.X.','X.X','X.X','X.X','.X.'],'P':['XX.','X.X','XX.','X..','X..'],'R':['XX.','X.X','XX.','X.X','X.X'],'S':['.XX','X..','.X.','..X','XX.'],'T':['XXX','.X.','.X.','.X.','.X.'],'U':['X.X','X.X','X.X','X.X','.X.'],'V':['X.X','X.X','X.X','.X.','.X.'],'W':['X...X','X...X','X.X.X','XX.XX','X...X'],'Y':['X.X','X.X','.X.','.X.','.X.'],'K':['X.X','X.X','XX.','X.X','X.X'],'X':['X.X','X.X','.X.','X.X','X.X'],',':['..','..','..','.X','X.'],'.':['.','.','.','.','X'],"'":['X','X','.','.','.'],'·':['.','.','X','.','.'],' ':['..','..','..','..','..']};
+  const word3=(t,s,c)=>{let o='',x=0;[...t].forEach(ch=>{const g=F3[ch]||F3[' '];o+=draw(g,x,0,s,c);x+=(width(g)+1)*s;});return {o,w:x-s};};
+  const line3=(t,W,y,s,c)=>{const r=word3(t,s,c);return '<g transform="translate('+((W-r.w)/2).toFixed(1)+','+y+')">'+r.o+'</g>';};
+  const aida=(W,H,s)=>{let o='<rect width="'+W+'" height="'+H+'" fill="#fbfaf6"/>';for(let y=s/2;y<H;y+=s)for(let x=s/2;x<W;x+=s)o+='<circle cx="'+x+'" cy="'+y+'" r=".55" fill="#d9d3c4"/>';return o;};
+  const rowc=(keys,W,H,s,c)=>{const ws=keys.map(k=>width(M[k])*sc(k,s)),gap=(W-ws.reduce((a,b)=>a+b,0))/(keys.length+1);let x=gap,o='';keys.forEach((k,i)=>{const z=sc(k,s),h=M[k].length*z;o+=draw(M[k],x,(H-h)/2,z,c);x+=ws[i]+gap;});return o;};
+  const tall=(keys,s)=>Math.max(...keys.map(k=>M[k].length*sc(k,s)));
+  const row=(keys,W,y,s,c)=>{const ws=keys.map(k=>width(M[k])*sc(k,s)),gap=(W-ws.reduce((a,b)=>a+b,0))/(keys.length+1),T=tall(keys,s);let x=gap,o='';keys.forEach((k,i)=>{const z=sc(k,s),h=M[k].length*z;o+=draw(M[k],x,y+(T-h),z,i%2?INK:RED);x+=ws[i]+gap;});return o;};
+
+  document.querySelectorAll('[data-sampler]').forEach(box=>{
+    if(box.dataset.sampler==='strip'||box.dataset.sampler==='top'){
+      const keys=box.dataset.sampler==='top'?['ballet','skate','swansX']:['pair','roof','mended'];
+      const W=306,s=3.2,H=Math.max(...keys.map(k=>M[k].length*sc(k,s)))+8;
+      box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cross-stitch motifs">'+rowc(keys,W,H,s,RED)+'</svg>';
+    } else {
+      const W=314,s=4,H=584;
+      let o=aida(W,H,s);
+      // border: dashed running stitch frame
+      o+='<rect x="8" y="8" width="'+(W-16)+'" height="'+(H-16)+'" fill="none" stroke="'+RED+'" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>';
+      o+=row(['squirrel','pair','rabbit'],W,24,s,RED);
+      const t1=word('SKIN,',0,0,s,RED), t2=word('LOVE',0,0,s,RED);
+      o+='<g transform="translate('+((W-t1.w)/2)+',90)">'+word('SKIN,',0,0,s,RED).o+'</g>';
+      o+='<g transform="translate('+((W-t2.w)/2)+',130)">'+word('LOVE',0,0,s,INK).o+'</g>';
+      o+=row(['ballet','mended','pigeon'],W,170,s,RED);
+      o+=row(['moon','roof','cat'],W,244,s,RED);
+      const t3=word('SEVDAH',0,0,3,RED);
+      o+='<g transform="translate('+((W-t3.w)/2)+',318)">'+t3.o+'</g>';
+      o+=line3('THE STARS SHINE BRIGHT,',W,354,2.6,INK);
+      o+=line3("LET'S STARE FROM MY ROOF.",W,374,2.6,INK);
+      o+=line3('TOGETHER.',W,394,2.6,RED);
+      o+=row(['swanR','kiss','swanL'],W,424,s,RED);
+      o+=line3('DROP ONE · SEVDAH.ART · MMXXVI',W,500,2,'#8c8c8c');
+      o+=row(['rabbit','wren','cat','squirrel','pigeon'],W,524,2.6,RED);
+      box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sevdah sampler: Skin, Love, stitched, with the line the stars shine bright, let’s stare from my roof. together.">'+o+'</svg>';
+    }
+  });
+}
+
+</script>
+<script>
+{
+  /* Email signup: free Kit form ID (the number in the form's embed code) */
   const KIT_FORM_ID = '10298739';
 
   /* spine stitch */
