@@ -109,11 +109,22 @@ button:disabled{opacity:.5;cursor:default}
 .sl-sign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-block:clamp(56px,10vh,110px);border-bottom:1px solid var(--line)}
 .sl-sign form{justify-self:end}
 .sl-sign .msg{grid-column:2;justify-self:end;margin-top:-12px}
+/* photographs */
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:34px 22px;align-items:start;padding-top:30px;border-top:1px solid var(--line)}
+.ph-grid figure{margin:0}
+.ph-grid button{all:unset;display:block;width:100%;cursor:zoom-in}
+.ph-grid img{display:block;width:100%;height:auto;background:#eee}
+.ph-grid figcaption{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);padding-top:6px;margin-top:6px;border-top:1px solid var(--line)}
+.ph-end{padding-block:clamp(40px,8vh,80px)}
+.lbx{position:fixed;inset:0;z-index:9;background:rgba(255,255,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:zoom-out;padding:24px}
+.lbx img{max-width:min(92vw,1600px);max-height:84vh;width:auto;height:auto;display:block}
+.lbx p{margin:0;font-size:13px;color:var(--soft)}
+.view-ph footer{border-top:0}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-block:28px 36px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 footer div{display:flex;flex-wrap:wrap;gap:8px 28px}
 .view-sl footer{border-top:0}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}.prints{margin-left:18px}.title{font-size:clamp(76px,22vw,120px)}.sampler{grid-column:1/10}}
-@media(max-width:760px){:root{--spine:44px}header nav{gap:6px 20px}header .ig{display:none}.sl-top,.sl-sign{grid-template-columns:minmax(0,1fr)}.sl-sign form,.sl-sign .msg{justify-self:start;grid-column:1}.no,.r1 .big,.r2 .big,.etym,.coda,.sampler{grid-column:1/13}.etym li{grid-template-columns:minmax(0,1fr)}.g{grid-column:1}.lang{margin-bottom:6px}.coda{margin-top:8px}.frames{grid-template-columns:repeat(3,minmax(0,1fr))}.sl-title span+span{padding-left:14%}}
+@media(max-width:760px){:root{--spine:44px}header{flex-wrap:wrap;row-gap:2px}header nav{gap:4px 18px}header .ig{display:none}.sl-top,.sl-sign{grid-template-columns:minmax(0,1fr)}.sl-sign form,.sl-sign .msg{justify-self:start;grid-column:1}.no,.r1 .big,.r2 .big,.etym,.coda,.sampler{grid-column:1/13}.etym li{grid-template-columns:minmax(0,1fr)}.g{grid-column:1}.lang{margin-bottom:6px}.coda{margin-top:8px}.frames{grid-template-columns:repeat(3,minmax(0,1fr))}.sl-title span+span{padding-left:14%}}
 @media(prefers-reduced-motion:no-preference){.st.anim{stroke-dasharray:1;stroke-dashoffset:1;animation:sew .32s cubic-bezier(.5,0,.2,1) forwards}.hole.anim{opacity:0;animation:pop .2s ease-out forwards}.mark{stroke-dasharray:1;stroke-dashoffset:1;animation:sew .7s 1s ease-out forwards}}
 @keyframes sew{to{stroke-dashoffset:0}}
 @keyframes pop{to{opacity:1}}
@@ -128,6 +139,7 @@ footer div{display:flex;flex-wrap:wrap;gap:8px 28px}
     <a href="#top" aria-label="Sevdah home">Sevdah</a>
     <nav aria-label="Main">
       <a href="#skin-love" id="nav-sl">Skin, Love</a>
+      <a href="#photographs" id="nav-ph">Photographs</a>
       <a href="#info">Info</a>
       <a href="https://www.instagram.com/sevdahsevdah/" class="ig">Instagram</a>
     </nav>
@@ -217,6 +229,21 @@ footer div{display:flex;flex-wrap:wrap;gap:8px 28px}
     </section>
   </main>
 
+  <main id="ph" hidden>
+    <section class="sl-top">
+      <div>
+        <p class="cap muted">Portfolio</p>
+        <h1 class="sl-title"><span>Photo-</span><span>graphs</span></h1>
+      </div>
+      <div class="sl-text">
+        <p>Film photographs, drawings and paintings by Will Botfield.</p>
+        <p>Shown as shot.</p>
+      </div>
+    </section>
+    <section class="ph-grid" id="phgrid" aria-label="Photographs"></section>
+    <div class="strip bottom ph-end" data-sampler="row" data-keys="pigeon,moon,roof,squirrel" role="img" aria-label="Cross-stitch: a pigeon, a moon, a house, a squirrel"></div>
+  </main>
+
   <footer>
     <div>
       <a href="mailto:sevdah@sevdah.art">sevdah@sevdah.art</a>
@@ -273,8 +300,8 @@ footer div{display:flex;flex-wrap:wrap;gap:8px 28px}
   const row=(keys,W,y,s,c)=>{const ws=keys.map(k=>width(M[k])*sc(k,s)),gap=(W-ws.reduce((a,b)=>a+b,0))/(keys.length+1),T=tall(keys,s);let x=gap,o='';keys.forEach((k,i)=>{const z=sc(k,s),h=M[k].length*z;o+=draw(M[k],x,y+(T-h),z,i%2?INK:RED);x+=ws[i]+gap;});return o;};
 
   document.querySelectorAll('[data-sampler]').forEach(box=>{
-    if(box.dataset.sampler==='strip'||box.dataset.sampler==='top'){
-      const keys=box.dataset.sampler==='top'?['ballet','skate','swansX']:['pair','roof','mended'];
+    if(box.dataset.sampler==='strip'||box.dataset.sampler==='top'||box.dataset.sampler==='row'){
+      const keys=box.dataset.keys?box.dataset.keys.split(','):box.dataset.sampler==='top'?['ballet','skate','swansX']:['pair','roof','mended'];
       const W=306,s=3.2,H=Math.max(...keys.map(k=>M[k].length*sc(k,s)))+8;
       box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cross-stitch motifs">'+rowc(keys,W,H,s,RED)+'</svg>';
     } else {
@@ -349,14 +376,19 @@ footer div{display:flex;flex-wrap:wrap;gap:8px 28px}
   document.getElementById('frames').innerHTML=Array.from({length:18},(_,i)=>frame(i)).join('');
 
   /* views */
-  const home=document.getElementById('home'),sl=document.getElementById('sl'),navSl=document.getElementById('nav-sl');
+  const home=document.getElementById('home'),sl=document.getElementById('sl'),ph=document.getElementById('ph'),navSl=document.getElementById('nav-sl'),navPh=document.getElementById('nav-ph');
+  const PH=[["ph01.jpg", "film", 1600, 1131], ["ph02.jpg", "film", 1600, 1252], ["ph03.jpg", "film", 1545, 1024], ["ph04.jpg", "film", 1545, 1024], ["ph05.jpg", "film", 1545, 1024], ["ph06.jpg", "film", 1545, 1024], ["ph07.jpg", "crayon", 986, 1200], ["ph08.jpg", "film", 1545, 1024], ["ph09.jpg", "film", 1545, 1024], ["ph10.jpg", "film", 1545, 1024], ["ph11.jpg", "film", 1545, 1024], ["ph12.jpg", "film", 1545, 1024], ["ph13.jpg", "film", 1545, 1024], ["ph14.jpg", "pencil", 1110, 1147], ["ph15.jpg", "film", 1545, 1024], ["ph16.jpg", "film", 1545, 1024], ["ph17.jpg", "film", 1545, 1024], ["ph18.jpg", "film", 1545, 1024], ["ph19.jpg", "film", 1545, 1024], ["ph20.jpg", "film", 1545, 1024], ["ph21.jpg", "film", 1545, 1024], ["ph22.jpg", "paint", 880, 1200], ["ph23.jpg", "film", 1545, 1024], ["ph24.jpg", "film", 1545, 1024], ["ph25.jpg", "film", 1545, 1024], ["ph26.jpg", "photo", 1200, 1600], ["ph27.jpg", "film", 1545, 1024], ["ph28.jpg", "film", 1545, 1024], ["ph29.jpg", "film", 1545, 1024], ["ph30.jpg", "film", 1545, 1024]];
+  document.getElementById('phgrid').innerHTML=PH.map(([n,m,w,h],i)=>'<figure><button type="button" data-i="'+i+'" aria-label="Open photograph '+String(i+1).padStart(2,'0')+'"><img src="'+n+'" width="'+w+'" height="'+h+'" loading="lazy" decoding="async" alt="'+(m==='film'?'Film photograph':m==='photo'?'Photograph':m==='pencil'?'Pencil drawing':m==='crayon'?'Crayon drawing':'Painting')+' by Will Botfield"></button><figcaption><span>'+String(i+1).padStart(2,'0')+'</span><span>'+m+'</span></figcaption></figure>').join('');
+  const openLb=i=>{const [n,m]=PH[i];const d=document.createElement('div');d.className='lbx';d.setAttribute('role','dialog');d.innerHTML='<img src="'+n+'" alt=""><p>'+String(i+1).padStart(2,'0')+' &nbsp;'+m+'</p>';const close=()=>{d.remove();document.removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight'){close();openLb((i+1)%PH.length)}if(e.key==='ArrowLeft'){close();openLb((i-1+PH.length)%PH.length)}};d.addEventListener('click',close);document.addEventListener('keydown',k);document.body.appendChild(d);};
+  document.getElementById('phgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)openLb(+b.dataset.i);});
   const route=()=>{
-    const onSl=location.hash==='#skin-love';
-    home.hidden=onSl;sl.hidden=!onSl;
-    document.body.classList.toggle('view-sl',onSl);
-    navSl.toggleAttribute('aria-current',false);
+    const h=location.hash,onSl=h==='#skin-love',onPh=h==='#photographs';
+    home.hidden=onSl||onPh;sl.hidden=!onSl;ph.hidden=!onPh;
+    document.body.classList.toggle('view-sl',onSl);document.body.classList.toggle('view-ph',onPh);
+    navSl.toggleAttribute('aria-current',false);navPh.toggleAttribute('aria-current',false);
     if(onSl){navSl.setAttribute('aria-current','page');window.scrollTo(0,0);}
-    else if(location.hash==='#info'){document.getElementById('info').scrollIntoView();}
+    else if(onPh){navPh.setAttribute('aria-current','page');window.scrollTo(0,0);}
+    else if(h==='#info'){document.getElementById('info').scrollIntoView();}
     else window.scrollTo(0,0);
   };
   window.addEventListener('hashchange',route);route();
